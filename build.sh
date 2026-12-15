@@ -56,7 +56,12 @@ build() {
     local bit=$1
     local arch=$2
     local gcc_arch=$3
-    
+
+    local game_music_emu_cmake="$gitdir/packages/game-music-emu.cmake"
+    if [ -f "$game_music_emu_cmake" ]; then
+        sed -i 's#https://bitbucket.org/mpyne/game-music-emu.git#https://github.com/libgme/game-music-emu.git#' "$game_music_emu_cmake"
+    fi
+
     if [ "$compiler" == "clang" ]; then
         clang_option=(-DCMAKE_INSTALL_PREFIX=$clang_root -DMINGW_INSTALL_PREFIX=$buildroot/build$bit/install/$arch-w64-mingw32 -DCLANG_PACKAGES_LTO=ON)
     fi

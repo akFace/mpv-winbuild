@@ -108,3 +108,11 @@ same as [shinchiro](https://github.com/shinchiro/mpv-winbuild-cmake/blob/master/
 
 
 
+
+
+## Custom Windows icon
+
+The build workflow applies `mpv-icon.ico` to the `.ico` resource file(s) in the
+mpv source tree after `ninja update` and before compiling mpv. The ICO is
+generated from `mpv-icon.svg`; replace the SVG and regenerate the ICO if you
+want to use a different design.

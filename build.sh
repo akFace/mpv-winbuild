@@ -75,6 +75,28 @@ build() {
         ninja -C $buildroot/build$bit rustup
     fi
     ninja -C $buildroot/build$bit update
+
+    # Apply the repository-provided Windows icon to the checked-out mpv source.
+    # mpv is downloaded by the upstream build system during "ninja update".
+    local mpv_src
+    mpv_src=$(find "$srcdir" -type d -name mpv -print -quit)
+    if [ -z "$mpv_src" ] || [ ! -d "$mpv_src" ]; then
+        echo "Could not locate the mpv source directory under $srcdir"
+        exit 1
+    fi
+
+    local icon_count=0
+    while IFS= read -r -d '' icon_file; do
+        cp "$gitdir/../mpv-icon.ico" "$icon_file"
+        echo "Applied custom icon: $icon_file"
+        icon_count=$((icon_count + 1))
+    done < <(find "$mpv_src" -type f -iname '*.ico' -print0)
+
+    if [ "$icon_count" -eq 0 ]; then
+        echo "No .ico resource found in mpv source at $mpv_src; cannot apply custom icon."
+        exit 1
+    fi
+
     ninja -C $buildroot/build$bit mpv-fullclean
     
     ninja -C $buildroot/build$bit mpv
